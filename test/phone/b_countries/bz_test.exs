@@ -3,7 +3,7 @@ defmodule Phone.BZTest do
 
   main_module = Phone.BZ
 
-  Enum.map(main_module.codes, fn code ->
+  Enum.map(main_module.codes(), fn code ->
     test "#{inspect(main_module)} parses area code #{code}" do
       assert Phone.valid?(unquote("#{code}5555555"))
       assert {:ok, parsed} = Phone.parse(unquote("#{code}5555555"))
@@ -11,9 +11,10 @@ defmodule Phone.BZTest do
       assert unquote(main_module).match?(unquote("#{code}5555555"))
       assert {:ok, parsed2} = unquote(main_module).build(unquote("#{code}5555555"))
 
-      assert parsed.country == unquote(main_module).country
-      assert parsed.a2 == unquote(main_module).a2
-      assert parsed.a3 == unquote(main_module).a3
+      assert parsed.country == unquote(main_module).country()
+      assert parsed.a2 == unquote(main_module).a2()
+      assert parsed.a3 == unquote(main_module).a3()
+      assert parsed.emoji == unquote(main_module).emoji()
       assert parsed == parsed2
     end
 
